@@ -199,6 +199,27 @@ const write = () => {
   fs.renameSync(tmp, DATA);
 };
 
+// Second Doctor and second Patient in HOSP1001 (PerfAI-Inc/support-internal#1026
+// lines 11 and A5): a live file laid down before they were seeded lacks them,
+// so copy these rows from the seed when their id is missing. Rows already in
+// the live file are never changed, and a link is set only while it is empty.
+{
+  const SEED = JSON.parse(fs.readFileSync(SEED_FILE, 'utf8'));
+  const ADDED = { users: ['DOC1003', 'PAT1002'], appointments: [1100], reports: ['RPT1026'],
+    prescriptions: ['RX1046'], advice: ['ADV1009'] };
+  const LINKS = { doctors: 'DOC1003', patients: 'PAT1002' };
+  let changed = false;
+  for (const [coll, ids] of Object.entries(ADDED)) for (const id of ids) {
+    if (DB[coll].some(x => x.id === id)) continue;
+    DB[coll].push(SEED[coll].find(x => x.id === id)); changed = true;
+  }
+  for (const [coll, id] of Object.entries(LINKS)) {
+    const x = DB[coll].find(r => r.id === id);
+    if (x && !x.userId) { x.userId = id; changed = true; }
+  }
+  if (changed) write();
+}
+
 const b64 = obj => Buffer.from(JSON.stringify(obj)).toString('base64url');
 const sign = (data) => crypto.createHmac('sha256', JWT_SECRET).update(data).digest('base64url');
 function makeToken(user) {

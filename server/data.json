@@ -53,6 +53,24 @@
       "tenantId": "HOSP1002",
       "name": "Owen Miller",
       "email": "owen@sunrise.test"
+    },
+    {
+      "id": "DOC1003",
+      "username": "apollo.doctor2",
+      "password": "Doctor@12345",
+      "role": "doctor",
+      "tenantId": "HOSP1001",
+      "name": "Dr. Priya Nair",
+      "email": "priya@apollocare.test"
+    },
+    {
+      "id": "PAT1002",
+      "username": "apollo.patient2",
+      "password": "Patient@12345",
+      "role": "patient",
+      "tenantId": "HOSP1001",
+      "name": "Daniel Shah",
+      "email": "daniel@apollocare.test"
     }
   ],
   "hospitals": [
@@ -168,7 +186,7 @@
     },
     {
       "id": "PAT1002",
-      "userId": null,
+      "userId": "PAT1002",
       "tenantId": "HOSP1001",
       "doctorId": "DOC1001",
       "name": "Daniel Shah",
@@ -888,7 +906,7 @@
     },
     {
       "id": "DOC1003",
-      "userId": null,
+      "userId": "DOC1003",
       "tenantId": "HOSP1001",
       "name": "Dr. Priya Nair",
       "specialty": "General Medicine",
@@ -1951,6 +1969,16 @@
       "time": "10:30",
       "status": "Rescheduled",
       "reason": "Second opinion"
+    },
+    {
+      "id": 1100,
+      "tenantId": "HOSP1001",
+      "patientId": "PAT1002",
+      "doctorId": "DOC1003",
+      "date": "2026-03-20",
+      "time": "11:00",
+      "status": "Requested",
+      "reason": "Asthma review"
     }
   ],
   "reports": [
@@ -2203,6 +2231,16 @@
       "title": "Annual Blood Panel",
       "summary": "CBC and metabolic panel within expected ranges.",
       "uploadedAt": "2026-04-22"
+    },
+    {
+      "id": "RPT1026",
+      "tenantId": "HOSP1001",
+      "patientId": "PAT1002",
+      "doctorId": "DOC1003",
+      "type": "Spirometry",
+      "title": "Lung Function Test",
+      "summary": "Mild airflow limitation, reversible with bronchodilator.",
+      "uploadedAt": "2026-03-18"
     }
   ],
   "prescriptions": [
@@ -2700,6 +2738,17 @@
       "frequency": "Once daily",
       "instructions": "Take after breakfast.",
       "status": "Completed"
+    },
+    {
+      "id": "RX1046",
+      "tenantId": "HOSP1001",
+      "patientId": "PAT1002",
+      "doctorId": "DOC1003",
+      "medicine": "Budesonide inhaler",
+      "dosage": "200 mcg",
+      "frequency": "Twice daily",
+      "instructions": "Rinse mouth after use.",
+      "status": "Active"
     }
   ],
   "advice": [
@@ -2766,6 +2815,14 @@
       "doctorId": "DOC1002",
       "text": "Maintain prescribed routine for asthma and attend the next review.",
       "createdAt": "2026-08-12"
+    },
+    {
+      "id": "ADV1009",
+      "tenantId": "HOSP1001",
+      "patientId": "PAT1002",
+      "doctorId": "DOC1003",
+      "text": "Carry the reliever inhaler and log night-time symptoms until the review.",
+      "createdAt": "2026-03-18"
     }
   ]
 }
